@@ -135,8 +135,8 @@
       1: "Fisiologi Ginjal & Pendekatan Urinalisis",
       2: "Gangguan Cairan, Elektrolit & Asam-Basa",
       3: "Acute Kidney Injury (AKI) & RRT",
-      4: "Chronic Kidney Disease (CKD) & Komplikasinya",
-      5: "Penyakit Glomerular & Sindrom Nefrotik/Nefritik",
+      4: "Penyakit Glomerular & Sindrom Nefrotik/Nefritik",
+      5: "Chronic Kidney Disease (CKD) & Komplikasinya",
       6: "Infeksi Saluran Kemih, Tubulointerstisial & Nefrolitiasis",
       7: "Hipertensi Esensial, Sekunder & Krisis HT",
       8: "Farmakoterapi Renal & Transplantasi Ginjal"
