@@ -146,7 +146,7 @@
       <p class="text-xs m-0 mb-3" style="color: var(--text-secondary);">
         Shortcut ini dipanggil tombol <strong>"Lanjut ke &lt;App&gt;"</strong> untuk mencatat waktu buka (cooldown 10 menit) lalu membuka aplikasinya. Sudah ditandatangani (signed) agar bisa langsung di-import di iPhone.
       </p>
-      <a href="/gate/UnlockSocial.shortcut?v=2" class="inline-flex items-center justify-center w-full mb-3 py-3 px-4 rounded-xl font-bold text-sm no-underline" style="background: var(--accent-primary); color: var(--on-accent-primary);">
+      <a href="/gate/UnlockSocial.shortcut?v=3" class="inline-flex items-center justify-center w-full mb-3 py-3 px-4 rounded-xl font-bold text-sm no-underline" style="background: var(--accent-primary); color: var(--on-accent-primary);">
         ⬇ Download UnlockSocial.shortcut (iPhone)
       </a>
       <div class="flex flex-col gap-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
@@ -166,19 +166,19 @@
       <div class="flex flex-col gap-2.5 text-xs leading-relaxed">
         <div class="flex gap-2.5">
           <span class="step-badge">1</span>
-          <div>Tab <strong>Automation</strong> → <strong>+</strong> → <strong>App</strong> → pilih <strong>Instagram</strong> (atau TikTok/Threads), pilih <strong>Is Opened</strong> dan <strong>Run Immediately</strong>.</div>
+          <div>Buka app <strong>Shortcuts</strong> → tab <strong>Automation</strong> → <strong>+</strong> → <strong>App</strong> → pilih <strong>Instagram</strong>, centang <strong>Is Opened</strong> &amp; <strong>Run Immediately</strong> → <strong>Next</strong> → <strong>New Blank Automation</strong>.</div>
         </div>
         <div class="flex gap-2.5">
           <span class="step-badge">2</span>
-          <div><strong>Get File</strong> dari <code>InternaGate/instagram.txt</code> (matikan <em>Error If Not Found</em>).</div>
+          <div>Tambahkan <strong>Get File from Folder</strong>: pilih folder <strong>Shortcuts</strong>, path <code>InternaGate/instagram.txt</code>, lalu tap panah <code>&gt;</code> dan <strong>matikan Error If Not Found</strong>.</div>
         </div>
         <div class="flex gap-2.5">
           <span class="step-badge">3</span>
-          <div><strong>Get Time Between Dates</strong> (dari isi file ke <em>Current Date</em> dalam <strong>Minutes</strong>).</div>
+          <div>Tambahkan <strong>If</strong> (<em>File</em> → <strong>has any value</strong>): di dalam <strong>If</strong>, tambahkan <strong>Get Time Between Dates</strong> (dari <em>File</em> ke <em>Current Date</em>, dalam <strong>Minutes</strong>), lalu tambahkan <strong>If</strong> lagi (<em>Time Between Dates</em> <code>&ge; 10</code> → <strong>Open URLs</strong> dengan URL Instagram dari langkah 1).</div>
         </div>
         <div class="flex gap-2.5">
           <span class="step-badge">4</span>
-          <div><strong>If</strong> hasil tidak ada <em>atau</em> <code>&ge; 10</code> → <strong>Open URLs</strong> dengan URL Gate di langkah 1. <em>Otherwise</em> → <strong>Nothing</strong> (langsung pakai app selama 10 menit).</div>
+          <div>Di bagian <strong>Otherwise</strong> (jika file belum ada / pertama kali buka), tambahkan <strong>Open URLs</strong> dengan URL Instagram yang sama. Ulangi untuk TikTok (<code>tiktok.txt</code>) &amp; Threads (<code>threads.txt</code>).</div>
         </div>
       </div>
     </section>

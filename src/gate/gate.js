@@ -149,7 +149,7 @@
     return (
       "shortcuts://run-shortcut?name=" +
       encodeURIComponent(cfg.shortcutName) +
-      "&input=" +
+      "&input=text&text=" +
       encodeURIComponent(app.key)
     );
   }
