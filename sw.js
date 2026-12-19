@@ -1,20 +1,24 @@
 /* Interna Snack Service Worker — Offline-First PWA Support */
-const CACHE_NAME = "interna-snack-core-b9daccf2"; // AUTO-VERSIONED BY bundle_data.py
-const RUNTIME_CACHE = "interna-snack-runtime-b9daccf2"; // AUTO-VERSIONED BY bundle_data.py
+const CACHE_NAME = "interna-snack-core-2f232f54"; // AUTO-VERSIONED BY bundle_data.py
+const RUNTIME_CACHE = "interna-snack-runtime-2f232f54"; // AUTO-VERSIONED BY bundle_data.py
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./gate.html",
+  "./gate/setup.html",
   "./manifest.json",
   "./tailwind.min.css",
   "./styles.css",
   "./gamification.js",
-  "./data.js?v=b9daccf2", // AUTO-VERSIONED BY bundle_data.py
+  "./data.js?v=2f232f54", // AUTO-VERSIONED BY bundle_data.py
+  "./gate-data.js?v=2f232f54", // AUTO-VERSIONED BY bundle_data.py
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./src/core/runtime.js",
   "./src/core/app.js",
+  "./src/gate/gate.js",
   "./src/widgets/viz-shared.js",
   "./src/widgets/tropik.js",
   "./src/widgets/kardiologi.js",

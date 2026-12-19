@@ -3,6 +3,8 @@ module.exports = {
   darkMode: "class",
   content: [
     "./index.html",
+    "./gate.html",
+    "./gate/setup.html",
     "./gamification.js",
     "./src/**/*.js",
     "./data/modules/*.json"

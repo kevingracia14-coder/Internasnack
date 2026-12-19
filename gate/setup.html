@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Setup Apple Shortcuts — Interna Snack Gate</title>
+  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <!-- Early Theme & Reading Scale Init (Zero FOUC) -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("internasnack_sppd_state_v2");
+        var st = raw ? JSON.parse(raw) : null;
+        var fs = st && st.fontSizePreference;
+        if (fs === "normal" || fs === "large" || fs === "xlarge") {
+          document.documentElement.setAttribute("data-font-size", fs);
+        }
+        var tp = st && st.themePreference;
+        var isDark = tp === "dark" || (tp !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0B0F17" : "#F2F2F7");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/tailwind.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      margin: 0;
+      padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 32px) 16px;
+    }
+    .setup-shell {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .setup-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--accent-primary-border);
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .setup-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="setup-shell">
+    <div class="flex items-center justify-between px-1">
+      <a href="/gate" class="text-sm font-semibold no-underline" style="color: var(--accent-primary);">← Kembali ke Gate</a>
+      <a href="/" class="text-xs font-semibold no-underline" style="color: var(--text-muted);">Interna Snack</a>
+    </div>
+
+    <section class="setup-card">
+      <h1 class="text-lg font-bold m-0 mb-1">Setup App-Gate di iPhone</h1>
+      <p class="text-xs leading-relaxed m-0" style="color: var(--text-secondary);">
+        Setiap kali membuka Instagram, TikTok, atau Threads, Apple Shortcuts akan mengarahkan ke Interna Snack <code>/gate</code>. Jawab 1 soal cepat sebelum lanjut — dengan cooldown 10 menit agar tidak infinite loop.
+      </p>
+    </section>
+
+    <section class="setup-card">
+      <h2 class="text-sm font-bold m-0 mb-2.5">1. Salin URL Gate per Aplikasi</h2>
+      <div class="flex flex-col gap-2" id="url-list">
+        <div class="copy-row">
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Instagram</div>
+            <div class="text-[11px] font-mono truncate" style="color: var(--text-muted);">https://internasnack.vercel.app/gate?app=instagram</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://internasnack.vercel.app/gate?app=instagram">Salin</button>
+        </div>
+        <div class="copy-row">
+          <div class="min-w-0">
+            <div class="text-xs font-bold">TikTok</div>
+            <div class="text-[11px] font-mono truncate" style="color: var(--text-muted);">https://internasnack.vercel.app/gate?app=tiktok</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://internasnack.vercel.app/gate?app=tiktok">Salin</button>
+        </div>
+        <div class="copy-row">
+          <div class="min-w-0">
+            <div class="text-xs font-bold">Threads</div>
+            <div class="text-[11px] font-mono truncate" style="color: var(--text-muted);">https://internasnack.vercel.app/gate?app=threads</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="https://internasnack.vercel.app/gate?app=threads">Salin</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-card">
+      <h2 class="text-sm font-bold m-0 mb-3">2. Buat Helper Shortcut (<code>UnlockSocial</code>)</h2>
+      <p class="text-xs m-0 mb-3" style="color: var(--text-secondary);">
+        Shortcut ini dipanggil tombol <strong>"Lanjut ke &lt;App&gt;"</strong> untuk mencatat waktu buka (cooldown 10 menit) lalu membuka aplikasinya.
+      </p>
+      <div class="flex flex-col gap-2.5 text-xs leading-relaxed">
+        <div class="flex gap-2.5">
+          <span class="step-badge">1</span>
+          <div>Buka app <strong>Shortcuts</strong> → tab <strong>Shortcuts</strong> → tap <strong>+</strong>, beri nama <code>UnlockSocial</code>.</div>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="step-badge">2</span>
+          <div>Tambahkan <strong>Current Date</strong> → <strong>Save File</strong> ke iCloud Drive (folder <code>InternaGate/</code>, nama file <code>Shortcut Input</code> + <code>.txt</code>, aktifkan <em>Overwrite If File Exists</em>).</div>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="step-badge">3</span>
+          <div>Tambahkan <strong>If</strong> (<em>Shortcut Input is</em> <code>instagram</code> → <strong>Open App</strong> Instagram; <em>Otherwise If</em> <code>tiktok</code> → TikTok; <em>Otherwise If</em> <code>threads</code> → Threads).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-card">
+      <h2 class="text-sm font-bold m-0 mb-3">3. Buat Personal Automation (Anti-Loop)</h2>
+      <div class="flex flex-col gap-2.5 text-xs leading-relaxed">
+        <div class="flex gap-2.5">
+          <span class="step-badge">1</span>
+          <div>Tab <strong>Automation</strong> → <strong>+</strong> → <strong>App</strong> → pilih <strong>Instagram</strong> (atau TikTok/Threads), pilih <strong>Is Opened</strong> dan <strong>Run Immediately</strong>.</div>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="step-badge">2</span>
+          <div><strong>Get File</strong> dari <code>InternaGate/instagram.txt</code> (matikan <em>Error If Not Found</em>).</div>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="step-badge">3</span>
+          <div><strong>Get Time Between Dates</strong> (dari isi file ke <em>Current Date</em> dalam <strong>Minutes</strong>).</div>
+        </div>
+        <div class="flex gap-2.5">
+          <span class="step-badge">4</span>
+          <div><strong>If</strong> hasil tidak ada <em>atau</em> <code>&ge; 10</code> → <strong>Open URLs</strong> dengan URL Gate di langkah 1. <em>Otherwise</em> → <strong>Nothing</strong> (langsung pakai app selama 10 menit).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-card">
+      <h2 class="text-sm font-bold m-0 mb-2.5">4. Pengaturan Lokal Perangkat</h2>
+      <div class="flex flex-col gap-3">
+        <div>
+          <label for="cfg-shortcut-name" class="block text-xs font-semibold mb-1">Nama Helper Shortcut</label>
+          <input id="cfg-shortcut-name" type="text" class="setup-input" placeholder="UnlockSocial" />
+        </div>
+        <label class="flex items-start gap-2.5 text-xs cursor-pointer">
+          <input id="cfg-direct-scheme" type="checkbox" class="mt-0.5" />
+          <span>
+            <strong>Gunakan URL scheme langsung</strong> (<code>instagram://</code>, <code>tiktok://</code>, <code>barcelona://</code>) tanpa lewat shortcut <code>UnlockSocial</code> — berguna untuk tes cepat sebelum setup cooldown.
+          </span>
+        </label>
+        <div id="cfg-saved-msg" class="text-xs font-semibold hidden" style="color: var(--viz-green);">Pengaturan tersimpan di browser ini.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var CONFIG_KEY = "internasnack_gate_config_v1";
+
+      function loadConfig() {
+        try {
+          var raw = localStorage.getItem(CONFIG_KEY);
+          var parsed = raw ? JSON.parse(raw) : {};
+          return {
+            shortcutName: (parsed && typeof parsed.shortcutName === "string" && parsed.shortcutName.trim()) ? parsed.shortcutName.trim() : "UnlockSocial",
+            useDirectScheme: Boolean(parsed && parsed.useDirectScheme)
+          };
+        } catch (_) {
+          return { shortcutName: "UnlockSocial", useDirectScheme: false };
+        }
+      }
+
+      function saveConfig(cfg) {
+        try {
+          localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+          var msg = document.getElementById("cfg-saved-msg");
+          if (msg) {
+            msg.classList.remove("hidden");
+            clearTimeout(window.__cfgMsgTimer);
+            window.__cfgMsgTimer = setTimeout(function () { msg.classList.add("hidden"); }, 1800);
+          }
+        } catch (_) {}
+      }
+
+      var cfg = loadConfig();
+      var nameInput = document.getElementById("cfg-shortcut-name");
+      var directCheck = document.getElementById("cfg-direct-scheme");
+
+      if (nameInput) {
+        nameInput.value = cfg.shortcutName;
+        nameInput.addEventListener("input", function () {
+          cfg.shortcutName = nameInput.value.trim() || "UnlockSocial";
+          saveConfig(cfg);
+        });
+      }
+      if (directCheck) {
+        directCheck.checked = cfg.useDirectScheme;
+        directCheck.addEventListener("change", function () {
+          cfg.useDirectScheme = Boolean(directCheck.checked);
+          saveConfig(cfg);
+        });
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy");
+          if (!url) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              var old = btn.textContent;
+              btn.textContent = "Tersalin!";
+              setTimeout(function () { btn.textContent = old; }, 1400);
+            });
+          } else {
+            window.prompt("Salin URL ini:", url);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

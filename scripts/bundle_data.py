@@ -54,20 +54,43 @@ def stamp_pwa_versions(build_hash):
             f'"./data.js?v={build_hash}"',
             sw,
         )
+        sw = re.sub(
+            r'"\./gate-data\.js(?:\?v=[^"]+)?"',
+            f'"./gate-data.js?v={build_hash}"',
+            sw,
+        )
         with open(sw_path, "w", encoding="utf-8") as f:
             f.write(sw)
 
-    idx_path = os.path.join(ROOT, "index.html")
-    if os.path.exists(idx_path):
-        with open(idx_path, "r", encoding="utf-8") as f:
-            idx = f.read()
-        idx = re.sub(
-            r'<script src="data\.js(?:\?v=[^"]+)?"></script>',
-            f'<script src="data.js?v={build_hash}"></script>',
-            idx,
-        )
-        with open(idx_path, "w", encoding="utf-8") as f:
-            f.write(idx)
+    for html_name in ("index.html", "gate.html"):
+        html_path = os.path.join(ROOT, html_name)
+        if os.path.exists(html_path):
+            with open(html_path, "r", encoding="utf-8") as f:
+                html = f.read()
+            html = re.sub(
+                r'<script src="data\.js(?:\?v=[^"]+)?"></script>',
+                f'<script src="data.js?v={build_hash}"></script>',
+                html,
+            )
+            html = re.sub(
+                r'<script src="gate-data\.js(?:\?v=[^"]+)?"></script>',
+                f'<script src="gate-data.js?v={build_hash}"></script>',
+                html,
+            )
+            with open(html_path, "w", encoding="utf-8") as f:
+                f.write(html)
+
+
+def summarize_explanation(text, max_sentences=2, max_chars=280):
+    """Return a concise 1-2 sentence explanation for rapid-fire gate feedback."""
+    clean = " ".join(str(text or "").split()).strip()
+    if not clean:
+        return ""
+    sentences = re.split(r'(?<=[.!?])\s+', clean)
+    picked = " ".join(sentences[:max_sentences]).strip()
+    if len(picked) > max_chars:
+        picked = picked[: max_chars - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+    return picked
 
 
 def bundle():
@@ -110,13 +133,32 @@ def bundle():
         f.write(json.dumps(out_data, ensure_ascii=False, separators=(",", ":")))
         f.write(";\n")
 
+    gate_questions = [
+        {
+            "id": q.get("id"),
+            "div": q.get("divisionId"),
+            "v": q.get("vignette", ""),
+            "l": q.get("leadIn", ""),
+            "o": q.get("options", []),
+            "c": q.get("correctIndex", 0),
+            "e": summarize_explanation((q.get("rationale") or {}).get("correctExplanation", "")),
+        }
+        for q in all_questions
+    ]
+    gate_out_path = os.path.join(ROOT, "gate-data.js")
+    with open(gate_out_path, "w", encoding="utf-8") as f:
+        f.write("window.INTERNA_GATE_QUESTIONS = ")
+        f.write(json.dumps(gate_questions, ensure_ascii=False, separators=(",", ":")))
+        f.write(";\n")
+
     build_hash = compute_build_hash()
     stamp_pwa_versions(build_hash)
 
     print(
         f"BUNDLED OK: {len(out_data['divisions'])} divisions, "
         f"{total_mods} modules, {len(all_questions)} questions -> data.js "
-        f"({os.path.getsize(out_path):,} bytes, hash={build_hash})"
+        f"({os.path.getsize(out_path):,} bytes) + gate-data.js "
+        f"({os.path.getsize(gate_out_path):,} bytes), hash={build_hash}"
     )
 
 

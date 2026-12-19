@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-font-size="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>App Gate — Interna Snack</title>
+  <meta name="theme-color" content="#F2F2F7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Early Theme & Reading Scale Init (Zero FOUC) -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("internasnack_sppd_state_v2");
+        var st = raw ? JSON.parse(raw) : null;
+        var fs = st && st.fontSizePreference;
+        if (fs === "normal" || fs === "large" || fs === "xlarge") {
+          document.documentElement.setAttribute("data-font-size", fs);
+        }
+        var tp = st && st.themePreference;
+        var isDark = tp === "dark" || (tp !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", isDark);
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0B0F17" : "#F2F2F7");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="tailwind.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .gate-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 12px auto;
+    }
+    .gate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+    }
+    .gate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary-border);
+    }
+    .gate-div-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+    .gate-option {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.45;
+      transition: transform 0.12s var(--ease-apple), border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .gate-option:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .gate-option:hover:not(:disabled) {
+      border-color: var(--accent-primary-border);
+    }
+    .gate-option:disabled {
+      cursor: default;
+    }
+    .gate-option.is-correct {
+      background: var(--viz-green-soft);
+      border-color: var(--viz-green);
+      color: var(--text-primary);
+    }
+    .gate-option.is-wrong {
+      background: var(--accent-coral-soft);
+      border-color: var(--accent-coral);
+      color: var(--text-primary);
+    }
+    .gate-option-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+    .gate-option.is-correct .gate-option-key {
+      background: var(--viz-green);
+      border-color: var(--viz-green);
+      color: #ffffff;
+    }
+    .gate-option.is-wrong .gate-option-key {
+      background: var(--accent-coral);
+      border-color: var(--accent-coral);
+      color: #ffffff;
+    }
+    .gate-btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-primary);
+      color: var(--on-accent-primary);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gate-btn-primary:active {
+      transform: scale(0.985);
+    }
+    .gate-btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gate-btn-secondary:active {
+      transform: scale(0.985);
+    }
+    .gate-feedback {
+      margin-top: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .gate-feedback.is-wrong {
+      background: var(--accent-coral-soft);
+      border: 1px solid var(--accent-coral-border);
+    }
+    .gate-feedback.is-correct {
+      background: var(--viz-green-soft);
+      border: 1px solid var(--viz-green);
+    }
+  </style>
+</head>
+<body>
+  <main id="gate-root" class="gate-shell" aria-live="polite"></main>
+
+  <script src="gate-data.js?v=2f232f54"></script>
+  <script src="src/gate/gate.js"></script>
+</body>
+</html>
