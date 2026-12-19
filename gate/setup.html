@@ -146,7 +146,7 @@
       <p class="text-xs m-0 mb-3" style="color: var(--text-secondary);">
         Shortcut ini dipanggil tombol <strong>"Lanjut ke &lt;App&gt;"</strong> untuk mencatat waktu buka (cooldown 10 menit) lalu membuka aplikasinya. Sudah ditandatangani (signed) agar bisa langsung di-import di iPhone.
       </p>
-      <a href="/gate/UnlockSocial.shortcut" download="UnlockSocial.shortcut" class="inline-flex items-center justify-center w-full mb-3 py-3 px-4 rounded-xl font-bold text-sm no-underline" style="background: var(--accent-primary); color: var(--on-accent-primary);">
+      <a href="/gate/UnlockSocial.shortcut?v=2" class="inline-flex items-center justify-center w-full mb-3 py-3 px-4 rounded-xl font-bold text-sm no-underline" style="background: var(--accent-primary); color: var(--on-accent-primary);">
         ⬇ Download UnlockSocial.shortcut (iPhone)
       </a>
       <div class="flex flex-col gap-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
@@ -204,6 +204,13 @@
   <script>
     (function () {
       var CONFIG_KEY = "internasnack_gate_config_v1";
+
+      // Ensure iOS Safari updates to the latest Service Worker so .shortcut downloads bypass SW cache
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (reg) { reg.update().catch(function () {}); });
+        }).catch(function () {});
+      }
 
       function loadConfig() {
         try {

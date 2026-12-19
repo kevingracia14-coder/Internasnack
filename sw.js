@@ -1,6 +1,6 @@
 /* Interna Snack Service Worker — Offline-First PWA Support */
-const CACHE_NAME = "interna-snack-core-2f232f54"; // AUTO-VERSIONED BY bundle_data.py
-const RUNTIME_CACHE = "interna-snack-runtime-2f232f54"; // AUTO-VERSIONED BY bundle_data.py
+const CACHE_NAME = "interna-snack-core-2f232f54-v2"; // AUTO-VERSIONED BY bundle_data.py
+const RUNTIME_CACHE = "interna-snack-runtime-2f232f54-v2"; // AUTO-VERSIONED BY bundle_data.py
 
 const CORE_ASSETS = [
   "./",
@@ -136,6 +136,11 @@ self.addEventListener("fetch", (event) => {
         )
       );
     }
+    return;
+  }
+
+  // Bypass Service Worker for downloadable Apple Shortcut files so iOS Safari handles attachment natively
+  if (url.pathname.endsWith(".shortcut")) {
     return;
   }
 
